@@ -48,7 +48,7 @@ How to fix each kind of failure:
 - **Tests:** fix the cause. Never `#[ignore]` a test or weaken an assertion. For one test file, run
   `cargo test --locked -p denarii-core --test money`.
 - **Coverage:** a figure below its floor means code without tests. Add tests for the files the report shows, until the
-  figure is back. Never lower a floor or exclude code to reach one (`.Codex/rules/testing.md`). When the script says a
+  figure is back. Never lower a floor or exclude code to reach one (`.claude/rules/testing.md`). When the script says a
   figure is above its floor, raise that floor in `tool/coverage.sh` in the same change.
 - **Docs:** a broken intra-doc link or a link to a private item. Fix the link, or the item's visibility.
 

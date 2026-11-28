@@ -63,6 +63,9 @@ details.
 
 ## Read before working
 
+At the start of every task, read the rules in `.claude/rules/` that have no `paths` list. Before working on a file,
+read each rule whose `paths` match it and the material listed below.
+
 | Before you touch | Read |
 |---|---|
 | Anything | `docs/00-overview.md`, `docs/01-architecture.md`, and the task in `docs/roadmap.md` |
@@ -197,7 +200,7 @@ Dependency rules:
 
 ## Security posture
 
-Details are in `.claude/rules/security.md`, which loads when you touch security-sensitive files.
+Read `.claude/rules/security.md` before working on any file it covers.
 
 - Add no logging to shipped code: no `print!`, `eprintln!` or `dbg!` in Rust, no `print` or `debugPrint` in Dart, no `Log` or
   `println` in Kotlin, and no logging crate or package. The one exception is `package:logging`, which
@@ -236,11 +239,11 @@ Details are in `.claude/rules/security.md`, which loads when you touch security-
 
 ## Rules and skills
 
-Rules in `.claude/rules/` load automatically when you work on matching files:
+Claude and Codex both read the project rules from `.claude/rules/`.
 
 | Rule | Covers |
 |---|---|
-| `pair-programming.md` | Every task, so it loads every time: reading first, the plan, the decisions to ask about, pushing back, small checked steps, the report |
+| `pair-programming.md` | Every task, including reading first, the plan, the decisions to ask about, pushing back, small checked steps, and the report |
 | `rust.md` | The Rust workspace: types, errors, untrusted input, `unsafe`, docs, tests, lints |
 | `flutter.md` | Dart and Flutter: widgets, state, navigation, localization, platform code, tests, release |
 | `android.md` | Everything in `android/`: the Kotlin Keystore code, Gradle files, manifests, permissions, exported components, security, release |
@@ -255,7 +258,7 @@ Rules in `.claude/rules/` load automatically when you work on matching files:
 merges Doctrina's `kotlin.md` and `android.md`, which came in M3.1, trimmed on 2026-11-25 to what the Android host app
 uses.
 
-Skills in `.claude/skills/`:
+Claude uses `.claude/skills/` and Codex uses `.agents/skills/` for the following skills.
 
 | Skill | Use it to |
 |---|---|
@@ -307,8 +310,8 @@ Don't "fix" these unless you're asked:
   - Leave unrelated working-tree changes out, such as `.idea/` caches, and say that you did.
 - **Footer:** `Tests:` lists what you ran with its results, and what you didn't run. `Refs:` lists the `CS-NN` or `BUG-NN`
   IDs, roadmap tasks or decision records involved.
-- **No attribution lines:** no `Co-Authored-By:`, `Signed-off-by:`, "Generated with Claude Code" or any other AI-attribution
-  line in a commit message or a pull request description. This holds even if Claude Code's own attribution setting asks for
+- **No attribution lines:** no `Co-Authored-By:`, `Signed-off-by:`, "Generated with" or any other AI-attribution
+  line in a commit message or a pull request description. This holds even if the tool's own attribution setting asks for
   one. The maintainer is the author.
 
 ## Definition of done

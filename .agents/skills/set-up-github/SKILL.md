@@ -90,7 +90,7 @@ These hold for the whole run, and override anything a later step seems to allow:
 
 ## 2. Survey the repository
 
-1. **Read the adopted rules** in `.Codex/rules/`, and note each value this run needs.
+1. **Read the adopted rules** in `.claude/rules/`, and note each value this run needs.
 2. **Find the languages and package managers** from the manifest files that `git ls-files`
    lists, leaving out vendored code and the **Never commit** paths. This table maps each one to its
    language rule, its CodeQL language, and its Dependabot ecosystem:
@@ -200,9 +200,9 @@ Take the patterns from these sources, in this order:
 | `lua.md` | LuaCov's `luacov.stats.out` and `luacov.report.out`, a local rocks tree such as `lua_modules/`, packed rocks (`*.rock`), and compiled C modules (`*.o`, `*.so`, and `*.dll`) | the rockspecs, and `luarocks.lock` where the **Dependency policy** pins versions with it |
 | `web-front-end.md` | `node_modules/`, and the built site, such as `_site/`, `.jekyll-cache/`, or `dist/`, as **Build and dependencies** says | the lock files: `package-lock.json`, `pnpm-lock.yaml`, `yarn.lock`, `bun.lock`, and `Gemfile.lock` |
 | `teaching-materials.md` | LaTeX's build files, `.ipynb_checkpoints/`, `__pycache__/`, `.venv/`, the built book (`_build/`), and nbgrader's `gradebook.db`, which holds student records | the sources, and PDFs only where the rule says to commit them |
-| Every repository | `.env` and `.env.*` with the exception `!.env.example`, and Codex's personal files, `.Codex/settings.local.json` and `CLAUDE.local.md` | `.Codex/settings.json`, `.Codex/rules/`, `.Codex/skills/`, `AGENTS.md`, `AGENTS.md`, and `.github/` |
+| Every repository | `.env` and `.env.*` with the exception `!.env.example`, and Claude Code's personal files, `.claude/settings.local.json` and `CLAUDE.local.md` | `.claude/settings.json`, `.claude/rules/`, `.claude/skills/`, `CLAUDE.md`, `AGENTS.md`, and `.github/` |
 
-Codex adds `.Codex/settings.local.json` to the user's global ignore file when it creates the
+Claude Code adds `.claude/settings.local.json` to the user's global ignore file when it creates the
 file, but not when a person creates it by hand, so the project's file lists it too.
 
 ### Write the file
@@ -214,7 +214,7 @@ file, but not when a person creates it by hand, so the project's file lists it t
   with `/`.
 - Put each exception (`!pattern`) after the pattern it overrides, because the last matching
   pattern wins. An exception can't bring back a file inside an ignored folder, because Git doesn't
-  look inside a folder it ignores. So ignore `.Codex/settings.local.json`, never `.Codex/` with
+  look inside a folder it ignores. So ignore `.claude/settings.local.json`, never `.claude/` with
   exceptions after it.
 - Check each broad pattern, such as `*.json`, `*.js`, `*.zip`, `*.out`, or `build`, against
   `git ls-files`, because it can match source files and test fixtures.
@@ -462,7 +462,7 @@ rather than copy it, so the guide doesn't drift from it:
 3. **Make a change:** where code and tests go (**Test layout**), and the **Check commands** in a
    code block, exactly as the rule gives them, with what a passing run looks like.
 4. **Commit:** Conventional Commits with the **Scopes** and **Task IDs**, one change per commit,
-   with a link to `.Codex/rules/commits.md`, and a link to `.Codex/rules/writing.md` for the
+   with a link to `.claude/rules/commits.md`, and a link to `.claude/rules/writing.md` for the
    text. Where the user chose a DCO sign-off, say that `git commit -s` adds the `Signed-off-by:`
    line it requires.
 5. **Documentation:** which documents each kind of change updates, from the **Update map**. Where
@@ -473,7 +473,7 @@ rather than copy it, so the guide doesn't drift from it:
    vulnerabilities.
 8. **Terms:** the terms from step 3, and the code of conduct, if there is one.
 9. **Coding agents:** where agents find their instructions, from the **Agent guide**, or
-   `AGENTS.md` and `.Codex/rules/`.
+   `AGENTS.md` and `.claude/rules/`.
 
 For teaching materials, add how corrections reach the **Errata**, and ask contributors never to
 post a solution in an issue or a pull request, as the **Assessment** requires.

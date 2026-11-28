@@ -99,7 +99,7 @@ build has run, such as the release build in the `ci-gates` skill:
   release against `ANDROID_NDK_VERSION` there too.
 - **The Android build tools or SDK levels:** edit the files in the table above, then run `flutter analyze --suggestions`
   and expect "compatible java/gradle/agp/kgp".
-- **A GitHub Action:** ask first, because `.github/` is security-sensitive (`.Codex/rules/security.md`). Pin the new
+- **A GitHub Action:** ask first, because `.github/` is security-sensitive (`.claude/rules/security.md`). Pin the new
   release's full commit SHA with its `# vX.Y.Z` comment, and keep `persist-credentials: false` on every checkout (CS-03,
   CS-08).
 
@@ -160,7 +160,7 @@ Then run the checks for what changed:
 ## 6. Notices, privacy, Dependabot, and the summary
 
 - **Notices:** every crate or package that ships in the app goes in `THIRD_PARTY_NOTICES.md`, with its license text in
-  `licenses/` when the license requires it (`.Codex/rules/legal-docs.md`). Build tools and dev dependencies don't. That
+  `licenses/` when the license requires it (`.claude/rules/legal-docs.md`). Build tools and dev dependencies don't. That
   file still lists v1's libraries until M6.2 rewrites it, so until then add a `Note (from <task>)` under M6.2 in
   `docs/roadmap.md` that names each new package and its license, as M1.1 did. A version bump alone changes the notices
   only when the license changed.
