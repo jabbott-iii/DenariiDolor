@@ -1,6 +1,6 @@
 # Contributing to Denarii Dolor
 
-Thank you for helping. Please follow the [Code of Conduct](CODE_OF_CONDUCT.md). The architecture and maintainability rules in [`CLAUDE.md`](CLAUDE.md), [`.claude/rules/`](.claude/rules/) and [`docs/`](docs/) are authoritative. Claude Code reads them automatically, and they apply to every contributor. This guide summarizes what a contributor needs from them.
+Thank you for helping. Please follow the [Code of Conduct](CODE_OF_CONDUCT.md). The architecture and maintainability rules in [`CLAUDE.md`](CLAUDE.md), [`.claude/rules/`](.claude/rules/) and [`docs/`](docs/) are authoritative. Claude Code reads them automatically, Codex reads them through [`AGENTS.md`](AGENTS.md), and they apply to every contributor. This guide summarizes what a contributor needs from them.
 
 Security vulnerabilities are the exception: report them privately, as the [security policy](SECURITY.md) describes, never in a public issue.
 

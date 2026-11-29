@@ -90,3 +90,6 @@ local.properties
 # Claude Code's personal settings and instructions, which stay on one machine
 .claude/settings.local.json
 CLAUDE.local.md
+
+# Codex's personal instructions, which it reads in place of AGENTS.md and which stay on one machine
+AGENTS.override.md

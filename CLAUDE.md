@@ -276,7 +276,17 @@ Claude uses `.claude/skills/` and Codex uses `.agents/skills/` for the following
 | `build-course` | Build a course. It stops in this repository, which hasn't adopted `teaching-materials.md` |
 
 `next-task`, `fix-doc-drift` and the eight skills after them come from Doctrina unchanged and read their values from the
-rules' "Project details". Only the maintainer can start them, but you can read and follow them.
+rules' "Project details". Only the maintainer can start them, but you can read and follow them. Each one's folder in
+`.agents/skills/` also has an `agents/openai.yaml` that sets `allow_implicit_invocation: false`, which keeps Codex from
+starting it on its own.
+
+Keep each `SKILL.md` in `.agents/skills/` the same as its copy in `.claude/skills/`. Change both in the same change, and
+give a new skill both copies, with an `agents/openai.yaml` when only the maintainer may start it. This command, run from
+the repository root, prints nothing when every copy matches:
+
+```bash
+diff -r -x agents .claude/skills .agents/skills
+```
 
 v1's `new-feature` and `room-migration` skills were Kotlin-only and left with ADR-0003. Their replacements need layers
 that don't exist yet: M4.9 writes `new-feature` after the transaction form (M4.2), and M5.3 writes `schema-migration`
