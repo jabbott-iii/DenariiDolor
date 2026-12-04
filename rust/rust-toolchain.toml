@@ -2,7 +2,7 @@
 # crates/bridge/rust-toolchain.toml links here, because the bridge's native-assets build reads the
 # version and the targets from a file beside its Cargo.toml (ADR-0014).
 [toolchain]
-channel = "1.100.0"
+channel = "1.100.1"
 components = ["clippy", "rustfmt"]
 profile = "minimal"
 # The Android ABIs Flutter builds (arm64-v8a, armeabi-v7a, x86_64), and the Linux host that runs
