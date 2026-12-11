@@ -32,7 +32,7 @@ aes-gcm = { version = "=0.11.1", default-features = false, features = ["aes", "z
 getrandom = { version = "=0.4.3", default-features = false }
 hmac = { version = "=0.13.0", default-features = false }
 pbkdf2 = { version = "=0.13.0", default-features = false, features = ["hmac"] }
-sha2 = { version = "=0.11.1", default-features = false, features = ["zeroize"] }
+sha2 = { version = "=0.11.3", default-features = false, features = ["zeroize"] }
 zeroize = { version = "=1.9.2", default-features = false, features = ["alloc"] }
 # NFKC for security answers, pinned exactly because a new Unicode version could change how an answer normalizes
 # (ADR-0023).
